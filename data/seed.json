@@ -101,12 +101,6 @@
     }
   },
   "holdings": {
-    "h_isa": {
-      "name": "Stocks & Shares ISA",
-      "value": 12800,
-      "kind": "investment",
-      "updatedAt": "2026-11-01T09:00:00.000Z"
-    },
     "h_pension": {
       "name": "Workplace pension",
       "value": 4100,
@@ -173,5 +167,87 @@
   "receipts": {},
   "orders": {},
   "loans": {},
-  "history": {}
+  "history": {},
+  "goals": {
+    "g_home": {
+      "name": "A flat of our own",
+      "type": "home",
+      "kind": "thing",
+      "account": "savings:all",
+      "also": [
+        "t212"
+      ],
+      "by": "2031-06",
+      "target": 130000,
+      "saved": 0,
+      "plan": {
+        "price": 520000,
+        "deposit": 104000,
+        "fees": 26000,
+        "gift": 0,
+        "monthly": 600,
+        "start": 27000,
+        "startAt": "2026-12-01",
+        "takeHome": 3400,
+        "partnerName": "Alex",
+        "partnerMin": 30000,
+        "partnerMax": 70000,
+        "partnerDefault": 50000,
+        "mortgageNote": "Borrowing the other £416k: lenders usually go to about 4.5 times joint income."
+      },
+      "at": "2026-11-20T09:00:00.000Z",
+      "updatedAt": "2026-11-20T09:00:00.000Z"
+    },
+    "g_rainy": {
+      "name": "Rainy day fund",
+      "type": "rainy",
+      "kind": "rainy",
+      "account": "acc_saver",
+      "by": "",
+      "target": 16000,
+      "saved": 0,
+      "at": "2026-11-01T09:00:00.000Z",
+      "updatedAt": "2026-11-01T09:00:00.000Z"
+    }
+  },
+  "market": {
+    "rates": {
+      "at": "2026-11-26",
+      "items": [
+        {
+          "k": "bank",
+          "label": "Bank of England Bank Rate",
+          "rate": 4,
+          "src": "Bank of England"
+        },
+        {
+          "k": "cpi",
+          "label": "Inflation (CPI)",
+          "rate": 3.5,
+          "src": "ONS"
+        },
+        {
+          "cmp": true,
+          "k": "easy",
+          "label": "Average easy access account",
+          "rate": 2.54,
+          "src": "Moneyfacts"
+        },
+        {
+          "cmp": true,
+          "k": "isa",
+          "label": "Average easy access cash ISA",
+          "rate": 2.76,
+          "src": "Moneyfacts"
+        },
+        {
+          "cmp": true,
+          "k": "notice",
+          "label": "Average notice account",
+          "rate": 3.44,
+          "src": "Moneyfacts"
+        }
+      ]
+    }
+  }
 }
