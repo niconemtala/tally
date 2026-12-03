@@ -120,5 +120,55 @@
   }
   SNAPS.forEach((s) => { s.net = s.cash + s.inv + s.pen + s.other + s.cards; });
 
-  window.TALLY_MOCK = {ACCOUNTS: ACCOUNTS, TRANSACTIONS: ALL, RECURRING: RECURRING, SNAPSHOTS: SNAPS, iso: iso};
+  // Trading 212 Stocks & Shares ISA, in the shape the read-only proxy returns. Invented holdings.
+  const T212 = {
+    "currency": "GBP",
+    "totalValue": 12800.2,
+    "cash": {
+      "free": 284.6,
+      "inPies": 0,
+      "reserved": 0
+    },
+    "investments": {
+      "value": 12515.6,
+      "cost": 11670.0,
+      "unrealisedPL": 845.6
+    },
+    "positions": [
+      {
+        "name": "Vanguard FTSE All-World (Acc)",
+        "ticker": "VWRPl_EQ",
+        "quantity": 61.2,
+        "value": 7480.4,
+        "cost": 6950.0,
+        "unrealisedPL": 530.4
+      },
+      {
+        "name": "Vanguard S&P 500 (Acc)",
+        "ticker": "VUAGl_EQ",
+        "quantity": 31.5,
+        "value": 3120.75,
+        "cost": 2810.0,
+        "unrealisedPL": 310.75
+      },
+      {
+        "name": "iShares Core MSCI EM IMI (Acc)",
+        "ticker": "EMIMl_EQ",
+        "quantity": 48.0,
+        "value": 1402.1,
+        "cost": 1460.0,
+        "unrealisedPL": -57.9
+      },
+      {
+        "name": "Legal & General Global Tech",
+        "ticker": "ITPSl_EQ",
+        "quantity": 36.0,
+        "value": 512.35,
+        "cost": 450.0,
+        "unrealisedPL": 62.35
+      }
+    ]
+  };
+
+  window.TALLY_MOCK = {ACCOUNTS: ACCOUNTS, TRANSACTIONS: ALL, RECURRING: RECURRING, SNAPSHOTS: SNAPS, T212: T212, iso: iso};
 })();

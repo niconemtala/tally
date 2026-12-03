@@ -1,0 +1,266 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Tally redesigns</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a design review to skim and pick from
+   IDEA a studio crit wall: three finished phone screens pinned side by side, each with its card
+   PICTURE the three Home screens themselves, same sample data, drawn as shipped product
+   COLOUR page neutral and quiet so the mockups carry colour; Tally blue for links
+   TYPE Inter throughout (Tally's own face)
+   LAYOUT laptop: title row, then three columns of phone + notes; phone: one column, phone first */
+:root{color-scheme:light dark;--bg:light-dark(#f4f3ef,#121314);--card:light-dark(#fff,#1c1d1f);--ink:light-dark(#17181a,#ececea);--mute:light-dark(#62656b,#a3a6ab);--line:light-dark(rgba(20,20,30,.1),rgba(255,255,255,.1));--blue:light-dark(#2a6fdb,#7aa9f5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;font-feature-settings:"tnum";overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1320px;margin:0 auto}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.025em;margin:0 0 12px;font-weight:750}
+.lede{max-width:64ch;color:var(--mute);margin:0}
+.lede b{color:var(--ink);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px;margin-top:36px;align-items:start}
+.opt{display:flex;flex-direction:column;gap:18px}
+.tag{display:flex;align-items:baseline;gap:10px}
+.tag h2{margin:0;font-size:22px;letter-spacing:-.015em}
+.tag span{color:var(--mute);font-size:14px}
+.notes{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;font-size:15px}
+.notes p{margin:0 0 10px}
+.notes h3{font-size:13px;font-weight:600;color:var(--mute);margin:14px 0 4px}
+.notes ul{margin:0;padding-left:18px}
+.notes li{margin:2px 0}
+.notes a{color:var(--blue);text-decoration:none}
+.notes a:hover{text-decoration:underline}
+.foot{color:var(--mute);font-size:14px;margin-top:28px;max-width:70ch}
+/* phone frame */
+.phone{width:340px;max-width:100%;height:720px;margin:0 auto;border-radius:46px;padding:10px;background:#0d0d0f;box-shadow:0 1px 2px rgba(0,0,0,.2),0 12px 40px rgba(0,0,0,.18)}
+.scr{position:relative;height:100%;border-radius:37px;overflow:hidden;font-size:14px;line-height:1.35;color:#17181a}
+.sb{display:flex;justify-content:space-between;padding:12px 26px 0;font-size:13px;font-weight:600;height:36px}
+.hog svg{display:block;width:100%;height:auto}
+.bird .f-h,.bird .f-w,.bird .h-ball,.bird .h-z,.bird .h-heart,.bird .h-drop,.bird .f-o,.bird .h-hat,.bird .h-prop{display:none}
+.bird.happy .f-n{display:none}.bird.happy .f-h,.bird.happy .h-heart,.bird.xmas .h-hat{display:inline}
+.amt{white-space:nowrap}
+.sm{font-size:.62em;font-weight:600}
+/* A quiet */
+.a{background:#fff}
+.a .in{padding:6px 18px 0}
+.a .top{display:flex;align-items:center;gap:10px}
+.a .top .hog{width:40px}
+.a .hi{font-size:13px;color:#62656b}
+.a .hi b{display:block;font-size:16px;color:#17181a}
+.a .nw{margin-top:18px;font-size:13px;color:#62656b}
+.a .big{font-size:40px;font-weight:750;letter-spacing:-.03em;line-height:1.1;color:#17181a}
+.pills{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.pill{border-radius:99px;padding:6px 12px;font-size:13px;font-weight:600;background:#eef0ec;color:#17181a;white-space:nowrap}
+.pill.go{background:#2a6fdb;color:#fff}
+.pill.up{background:#e2f3e8;color:#16713f}
+.a .row{display:flex;gap:8px;margin-top:16px;overflow:hidden}
+.a .box{flex:0 0 120px;background:#f2f2ee;border-radius:16px;padding:12px}
+.a .box i{display:block;width:26px;height:26px;border-radius:50%;margin-bottom:22px}
+.a .box small{display:block;color:#62656b;font-size:12px}
+.a .box b{font-size:16px}
+.a h4{font-size:18px;margin:20px 0 8px;display:flex;justify-content:space-between;align-items:baseline;letter-spacing:-.01em}
+.a h4 a{font-size:13px;color:#17181a;text-decoration:underline}
+.a .bar{height:8px;border-radius:9px;background:#eceeea;position:relative;margin:8px 0 4px}
+.a .bar i{position:absolute;inset:0 auto 0 0;width:58%;border-radius:9px;background:#2a6fdb}
+.a .bar u{position:absolute;top:-4px;bottom:-4px;left:68%;width:2px;background:#9aa0a6}
+.a .cap{font-size:12px;color:#62656b;display:flex;justify-content:space-between}
+.a .li{display:flex;align-items:center;gap:12px;padding:8px 0}
+.a .li .ic{width:36px;height:36px;border-radius:50%;border:1px solid #e3e4df;display:grid;place-items:center;font-size:12px;font-weight:700;color:#3b3e44;flex:none}
+.a .li div{flex:1}
+.a .li small{display:block;color:#62656b;font-size:12px}
+.tabbar{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-around;padding:10px 6px 22px;font-size:11px;font-weight:600}
+.tabbar span{display:flex;flex-direction:column;align-items:center;gap:4px}
+.tabbar i{width:20px;height:20px;border-radius:6px;border:2px solid currentColor}
+.a .tabbar{background:#fff;border-top:1px solid #ececea;color:#8a8d92}
+.a .tabbar .on{color:#17181a}
+/* B pulse */
+.b{background:#f3f5fa}
+.b .head{position:absolute;inset:0 0 auto;height:270px;background:linear-gradient(180deg,#1d5fd0,#3b82f0 60%,#f3f5fa)}
+.b .in{position:relative;padding:0 14px}
+.b .brand{display:flex;justify-content:center;align-items:center;gap:8px;color:#fff;font-weight:700;font-size:20px;margin-top:4px}
+.b .seg{display:flex;gap:4px;justify-content:center;margin:12px 0 14px}
+.b .seg span{color:rgba(255,255,255,.75);font-size:13px;font-weight:600;padding:5px 11px;border-radius:99px}
+.b .seg .on{background:rgba(255,255,255,.22);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.b .card{background:#fff;border-radius:18px;padding:14px;box-shadow:0 1px 2px rgba(20,40,90,.06),0 8px 24px rgba(20,40,90,.1);margin-bottom:12px;position:relative}
+.b .spent{text-align:center}
+.b .spent b{font-size:26px;letter-spacing:-.02em}
+.b .spent small{display:block;color:#6b7280;font-size:12px}
+.b .spent svg{display:block;width:100%;height:96px;margin-top:6px}
+.b .peek{position:absolute;width:44px;right:16px;top:-31px}
+.b .lab{font-size:11px;font-weight:700;color:#6b7280;letter-spacing:.02em;margin:4px 4px 6px;display:flex;justify-content:space-between}
+.b .lab a{color:#1d5fd0;font-weight:600}
+.b .rv{display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:13px}
+.b .chip{font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;margin-left:auto;margin-right:8px}
+.b .btn{display:block;text-align:center;background:#eaf1fd;color:#1d5fd0;font-weight:600;font-size:13px;border-radius:10px;padding:8px;margin-top:8px}
+.b .up{display:flex;gap:8px}
+.b .up div{flex:1;background:#fff;border-radius:14px;padding:10px;box-shadow:0 1px 2px rgba(20,40,90,.06)}
+.b .up small{display:block;font-size:11px;color:#6b7280}
+.b .up b{font-size:14px}
+.b .tabbar{background:rgba(255,255,255,.92);border-top:1px solid #e3e7ef;color:#8b93a3}
+.b .tabbar .on{color:#1d5fd0}
+/* C burrow */
+.c{background:#f6f1ea}
+.c .sky{position:absolute;inset:0 0 auto;height:300px}
+.c .sky svg{width:100%;height:100%;display:block}
+.c .in{position:relative;padding:0 16px}
+.c .bub{position:absolute;left:112px;top:118px;width:180px;background:#fff;border-radius:14px 14px 14px 4px;padding:8px 11px;font-size:12.5px;box-shadow:0 4px 14px rgba(40,20,60,.2)}
+.c .hogc{position:absolute;left:44px;top:146px;width:62px}
+.c .nwt{position:absolute;left:16px;right:16px;top:44px;color:#fff}
+.c .nwt small{font-size:13px;opacity:.85}
+.c .nwt b{display:block;font-size:34px;letter-spacing:-.03em;line-height:1.1}
+.c .stack{position:absolute;left:14px;right:14px;top:222px}
+.c .w{border-radius:20px;padding:14px 16px;color:#fff;display:flex;justify-content:space-between;align-items:flex-start;height:100px;box-shadow:0 -2px 12px rgba(40,20,10,.12)}
+.c .w+.w{margin-top:-50px}
+.c .w small{display:block;font-size:12px;opacity:.85}
+.c .w b{font-size:20px;letter-spacing:-.02em}
+.c .w .nm{font-weight:700;font-size:15px}
+.c .rest{position:absolute;left:14px;right:14px;top:446px}
+.c .card{background:#fff;border-radius:20px;padding:13px 15px;margin-bottom:10px;box-shadow:0 1px 2px rgba(60,40,20,.06)}
+.c .card h5{margin:0 0 6px;font-size:14px;display:flex;justify-content:space-between}
+.c .card h5 span{font-weight:500;color:#8a7d6e;font-size:12px}
+.c .twig{display:flex;gap:4px}
+.c .twig i{flex:1;height:8px;border-radius:3px;background:#eadfce}
+.c .twig i.f{background:#8c6646}
+.c .nt{display:flex;gap:10px;align-items:center;font-size:13px}
+.c .nt i{width:30px;height:30px;border-radius:10px;background:#fbefd9;flex:none;display:grid;place-items:center;font-style:normal;font-weight:700;color:#a36a12}
+.c .float{position:absolute;left:24px;right:24px;bottom:18px;display:flex;justify-content:space-around;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:99px;padding:9px 6px;box-shadow:0 6px 20px rgba(60,40,20,.15);font-size:11px;font-weight:600;color:#8a7d6e}
+.c .float span{display:flex;flex-direction:column;align-items:center;gap:3px;padding:2px 10px;border-radius:99px}
+.c .float .on{color:#2d2016;background:#f1e7d8}
+.c .float i{width:18px;height:18px;border-radius:6px;border:2px solid currentColor}
+@media(max-width:600px){.grid{gap:40px}}
+</style>
+
+<div class="band">
+  <h1>Three ways Tally could look</h1>
+  <p class="lede">Three directions for Tally's Home screen, explored in December 2026 after a design review. Same sample data, same hedgehog, same Inter font. Each one changes how Home is put together, not what Tally knows. <b>None is applied yet</b>: the <a href="../../" style="color:var(--blue)">live demo</a> still shows the current design.</p>
+
+  <div class="grid">
+    <!-- A -->
+    <section class="opt">
+      <div class="tag"><h2>A. Quiet</h2><span>like Wise</span></div>
+      <div class="phone"><div class="scr a">
+        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="in">
+          <div class="top"><div class="hog"></div><div class="hi">Good evening<b>Sam</b></div></div>
+          <div class="nw">Net worth</div>
+          <div class="big amt">£38,460<span class="sm">.12</span></div>
+          <div class="pills"><span class="pill up">↑ £1,120 this month</span><span class="pill go">Talk to Tally</span><span class="pill">Learn · 3</span></div>
+          <div class="row">
+            <div class="box"><i style="background:#2fa866"></i><small>Everyday</small><b class="amt">£9,200</b></div>
+            <div class="box"><i style="background:#13774a"></i><small>Savings</small><b class="amt">£14,500</b></div>
+            <div class="box"><i style="background:#2a78d6"></i><small>Investments</small><b class="amt">£12,800</b></div>
+          </div>
+          <h4>This month <a>See all</a></h4>
+          <div style="display:flex;justify-content:space-between;font-size:14px"><b class="amt">£1,248 spent</b><span style="color:#16713f;font-weight:600">£232 under usual</span></div>
+          <div class="bar"><i></i><u></u></div>
+          <div class="cap"><span>Day 20 of 30</span><span>usual by today £1,480</span></div>
+          <div class="li"><span class="ic">Gr</span><div>Groceries<small>incl. 3 delivery shops</small></div><b class="amt">£96</b></div>
+          <div class="li"><span class="ic">Pb</span><div>Eating out &amp; pubs<small>£40 under usual</small></div><b class="amt">£74</b></div>
+          <div class="li"><span class="ic">Tr</span><div>Transport<small>On pace</small></div><b class="amt">£48</b></div>
+        </div>
+        <div class="tabbar"><span class="on"><i></i>Home</span><span><i></i>Spending</span><span><i></i>Save</span><span><i></i>Goals</span><span><i></i>More</span></div>
+      </div></div>
+      <div class="notes">
+        <p>White page, no card borders or shadows, soft grey boxes and round pill buttons. Calm and very readable, the closest to Wise, whose font Tally already uses.</p>
+        <h3>What changes</h3>
+        <ul><li>Accounts become a sideways row of boxes instead of the segmented bar</li><li>The pace chart shrinks to one bar with a "usual" tick</li><li>Tabs move to a bottom bar on phones (8 tabs become 4 plus More)</li></ul>
+        <h3>Trade-off</h3>
+        <p>Least whimsy. The hedgehog is small, so he matters less.</p>
+        <h3>Borrowed from</h3>
+        <ul><li><a href="https://mobbin.com/screens/1e237f3b-36d3-428c-b5a2-e3155aefa070">Wise home</a>, <a href="https://mobbin.com/screens/60cb8ffa-dad5-4e2f-b3d6-bd965d2bb92a">Wise total balance</a>, <a href="https://mobbin.com/screens/fd0be564-d70d-4755-af2c-84f6ade7b032">Lloyds net worth</a></li></ul>
+      </div>
+    </section>
+
+    <!-- B -->
+    <section class="opt">
+      <div class="tag"><h2>B. Pulse</h2><span>like Copilot</span></div>
+      <div class="phone"><div class="scr b">
+        <div class="head"></div>
+        <div class="sb" style="position:relative;color:#fff"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="in">
+          <div class="brand">Tally</div>
+          <div class="seg"><span class="on">Home</span><span>Spending</span><span>Save</span><span>Goals</span></div>
+          <div class="card spent">
+            <div class="peek hog"></div>
+            <b class="amt">£1,248 spent</b><small>£1,480 is usual by today</small>
+            <svg viewBox="0 0 280 96" preserveAspectRatio="none">
+              <defs><linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a6fdb" stop-opacity=".3"/><stop offset="1" stop-color="#2a6fdb" stop-opacity="0"/></linearGradient><pattern id="ht" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2" height="6" fill="#dfe5f0"/></pattern></defs>
+              <rect x="187" y="0" width="93" height="96" fill="url(#ht)" opacity=".6"/>
+              <line x1="0" y1="92" x2="280" y2="10" stroke="#9aa3b2" stroke-width="1.5" stroke-dasharray="4 4"/>
+              <path d="M0 92 H12 V40 H60 V36 H96 V32 H120 V30 H150 V27 H187 V96 H0Z" fill="url(#gb)"/>
+              <path d="M0 92 H12 V40 H60 V36 H96 V32 H120 V30 H150 V27 H187" fill="none" stroke="#2a6fdb" stroke-width="2.5"/>
+              <circle cx="187" cy="27" r="5" fill="#fff" stroke="#2a6fdb" stroke-width="2.5"/>
+            </svg>
+          </div>
+          <div class="lab"><span>TO REVIEW · 2</span><a>Learn</a></div>
+          <div class="card">
+            <div class="rv"><span>The Red Lion</span><span class="chip" style="background:#fdeedd;color:#a2560c">Pubs</span><b class="amt">£18.40</b></div>
+            <div class="rv"><span>Barber Co</span><span class="chip" style="background:#efe8fb;color:#6a3fc1">Haircut</span><b class="amt">£35.00</b></div>
+            <span class="btn">Looks right</span>
+          </div>
+          <div class="lab"><span>COMING UP</span><a>Subscriptions</a></div>
+          <div class="up"><div><small>in 6 days</small><b>Amex <span class="amt">£412</span></b></div><div><small>in 9 days</small><b>Spotify <span class="amt">£11.99</span></b></div></div>
+        </div>
+        <div class="tabbar"><span class="on"><i></i>Home</span><span><i></i>Spending</span><span><i></i>Talk</span><span><i></i>Goals</span><span><i></i>More</span></div>
+      </div></div>
+      <div class="notes">
+        <p>A blue band up top and one floating card that answers "how's this month going?" with the stepped pace chart. Learn questions come to Home as a short "to review" inbox.</p>
+        <h3>What changes</h3>
+        <ul><li>Spending pace becomes the hero; net worth moves to Save &amp; Invest</li><li>Learn's questions show on Home, two at a time, with one tap to confirm</li><li>Upcoming bills and renewals sit in a row of small cards</li></ul>
+        <h3>Trade-off</h3>
+        <p>Busiest of the three, and net worth is no longer the first thing you see.</p>
+        <h3>Borrowed from</h3>
+        <ul><li><a href="https://mobbin.com/screens/39e851c1-7c5d-4f1e-bf81-1c3be05e5566">Copilot dashboard</a>, <a href="https://mobbin.com/screens/cee0bf4c-54a2-4ce8-8bba-4267b38eea12">Copilot categories</a>, <a href="https://mobbin.com/screens/e7591103-070b-45f3-bd00-f73be234e5fc">Copilot cash flow</a></li></ul>
+      </div>
+    </section>
+
+    <!-- C -->
+    <section class="opt">
+      <div class="tag"><h2>C. Burrow</h2><span>like Monzo</span></div>
+      <div class="phone"><div class="scr c">
+        <div class="sky"><svg viewBox="0 0 320 300" preserveAspectRatio="xMidYMax slice">
+          <defs><linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2d6b"/><stop offset=".55" stop-color="#b0567a"/><stop offset="1" stop-color="#f0a46b"/></linearGradient></defs>
+          <rect width="320" height="300" fill="url(#dusk)"/>
+          <g fill="#fff" opacity=".8"><rect x="236" y="40" width="2" height="2"/><rect x="270" y="62" width="2" height="2"/><rect x="200" y="28" width="2" height="2"/><rect x="292" y="34" width="3" height="3"/><rect x="250" y="88" width="2" height="2"/></g>
+          <circle cx="262" cy="130" r="20" fill="#ffd9a8" opacity=".9"/>
+          <path d="M0 210 Q70 170 150 196 T320 186 V300 H0Z" fill="#6b3b5e" opacity=".55"/>
+          <path d="M0 236 Q90 196 180 224 T320 214 V300 H0Z" fill="#4a2a46"/>
+        </svg></div>
+        <div class="sb" style="position:relative;color:#fff"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="nwt"><small>Net worth</small><b class="amt">£38,460</b><small>↑ £1,120 this month</small></div>
+        <div class="hogc hog"></div>
+        <div class="bub">Quiet day. You're £232 under usual, and the Amex is due Monday.</div>
+        <div class="stack">
+          <div class="w" style="background:#2a78d6"><div><span class="nm">Investments</span><small>T212 ISA + pension</small></div><b class="amt">£16,900</b></div>
+          <div class="w" style="background:#13774a"><div><span class="nm">Savings</span><small>Wise jars + Marcus</small></div><b class="amt">£14,500</b></div>
+          <div class="w" style="background:#2fa866"><div><span class="nm">Everyday</span><small>Barclays and Wise</small></div><b class="amt">£9,200</b></div>
+        </div>
+        <div class="rest">
+          <div class="card"><h5>The nest <span>7 of 10 twigs</span></h5><div class="twig"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i><i></i></div></div>
+          <div class="card"><h5>Tally noticed</h5><div class="nt"><i>3</i><span>Three no-spend days this week, the most since August.</span></div></div>
+        </div>
+        <div class="float"><span class="on"><i></i>Home</span><span><i></i>Spending</span><span><i></i>Save</span><span><i></i>Goals</span><span><i></i>More</span></div>
+      </div></div>
+      <div class="notes">
+        <p>The top of Home becomes a little scene: the sky follows the time of day and the hedgehog sits on a hill saying his daily line. Accounts sit below as a stack of coloured cards.</p>
+        <h3>What changes</h3>
+        <ul><li>The hedgehog moves from the header into the scene, much bigger</li><li>Net worth bar becomes stacked cards, tap one to fan them out</li><li>Rounder cards (20px) and a floating pill menu at the bottom</li></ul>
+        <h3>Trade-off</h3>
+        <p>Most personality, least information on the first screen. Spending pace moves below the fold.</p>
+        <h3>Borrowed from</h3>
+        <ul><li><a href="https://mobbin.com/screens/2638a28f-cb5d-47ef-9fa1-ece619d987b0">Monzo home</a>, <a href="https://mobbin.com/screens/1c5140e8-e928-48ef-985e-a632f5f27587">Monzo pots</a>, <a href="https://mobbin.com/screens/0af89472-6d84-4714-9140-53ae56e4d5fe">Betterment night scene</a></li></ul>
+      </div>
+    </section>
+  </div>
+
+  <p class="foot">All three keep the DESIGN.md rules that matter: Inter with lined-up figures, green for under, red only when something is actually over, and the hedgehog never judging a payment. Numbers are invented sample figures. On a laptop each direction keeps two columns of panels under the top section; the phone screens show where it differs most.</p>
+</div>
+
+<script>
+{
+const BIRD = "<g class=\"h-up\"><g class=\"h-body\"><rect x=\"6\" y=\"3\" width=\"1.02\" height=\"1.02\" fill=\"#5b3e26\"/><rect x=\"8\" y=\"3\" width=\"1.02\" height=\"1.02\" fill=\"#5b3e26\"/><rect x=\"10\" y=\"3\" width=\"1.02\" height=\"1.02\" fill=\"#5b3e26\"/><rect x=\"4\" y=\"4\" width=\"1.02\" height=\"1.02\" fill=\"#5b3e26\"/><rect x=\"6\" y=\"4\" width=\"2.02\" height=\"1.02\" fill=\"#5b3e26\"/><rect x=\"8\" y=\"4\" width=\"1.02\" height=\"1.02\" fill=\"#8c6646\"/><rect x=\"9\" y=\"4\" width=\"3.02\" height=\"1.02\" fill=\"#5b3e26\"/><rect x=\"3\" y=\"5\" width=\"2.02\" height=\"1.02\" fill=\"#5b3e26\"/><rect x=\"5\" y=\"5\" width=\"1.02\" height=\"1.02\" fill=\"#8c6646\"/><rect x=\"6\" y=\"5\" width=\"4.02\" height=\"1.02\" fill=\"#5b3e26\"/><rect x=\"10\" y=\"5\" width=\"1.02\" height=\"1.02\" fill=\"#8c6646\"/><rect x=\"11\" y=\"5\" width=\"2.02\" height=\"1.02\" fill=\"#5b3e26\"/><rect x=\"2\" y=\"6\" width=\"5.02\" height=\"1.02\" fill=\"#5b3e26\"/><rect x=\"7\" y=\"6\" width=\"1.02\" height=\"1.02\" fill=\"#8c6646\"/><rect x=\"8\" y=\"6\" width=\"5.02\" height=\"1.02\" fill=\"#5b3e26\"/><rect x=\"13\" y=\"6\" width=\"2.02\" height=\"1.02\" fill=\"#f2d9b3\"/><rect x=\"1\" y=\"7\" width=\"2.02\" height=\"1.02\" fill=\"#5b3e26\"/><rect x=\"3\" y=\"7\" width=\"1.02\" height=\"1.02\" fill=\"#8c6646\"/><rect x=\"4\" y=\"7\" width=\"5.02\" height=\"1.02\" fill=\"#5b3e26\"/><rect x=\"9\" y=\"7\" width=\"1.02\" height=\"1.02\" fill=\"#8c6646\"/><rect x=\"10\" y=\"7\" width=\"2.02\" height=\"1.02\" fill=\"#5b3e26\"/><rect x=\"12\" y=\"7\" width=\"5.02\" height=\"1.02\" fill=\"#f2d9b3\"/><rect x=\"0\" y=\"8\" width=\"6.02\" height=\"1.02\" fill=\"#5b3e26\"/><rect x=\"6\" y=\"8\" width=\"1.02\" height=\"1.02\" fill=\"#8c6646\"/><rect x=\"7\" y=\"8\" width=\"4.02\" height=\"1.02\" fill=\"#5b3e26\"/><rect x=\"11\" y=\"8\" width=\"7.02\" height=\"1.02\" fill=\"#f2d9b3\"/><rect x=\"1\" y=\"9\" width=\"3.02\" height=\"1.02\" fill=\"#5b3e26\"/><rect x=\"4\" y=\"9\" width=\"1.02\" height=\"1.02\" fill=\"#8c6646\"/><rect x=\"5\" y=\"9\" width=\"6.02\" height=\"1.02\" fill=\"#5b3e26\"/><rect x=\"11\" y=\"9\" width=\"8.02\" height=\"1.02\" fill=\"#f2d9b3\"/><rect x=\"19\" y=\"9\" width=\"1.02\" height=\"1.02\" fill=\"#1a1a1a\"/><rect x=\"0\" y=\"10\" width=\"8.02\" height=\"1.02\" fill=\"#5b3e26\"/><rect x=\"8\" y=\"10\" width=\"1.02\" height=\"1.02\" fill=\"#8c6646\"/><rect x=\"9\" y=\"10\" width=\"2.02\" height=\"1.02\" fill=\"#5b3e26\"/><rect x=\"11\" y=\"10\" width=\"7.02\" height=\"1.02\" fill=\"#f2d9b3\"/><rect x=\"1\" y=\"11\" width=\"4.02\" height=\"1.02\" fill=\"#5b3e26\"/><rect x=\"5\" y=\"11\" width=\"1.02\" height=\"1.02\" fill=\"#8c6646\"/><rect x=\"6\" y=\"11\" width=\"5.02\" height=\"1.02\" fill=\"#5b3e26\"/><rect x=\"11\" y=\"11\" width=\"6.02\" height=\"1.02\" fill=\"#f2d9b3\"/><rect x=\"2\" y=\"12\" width=\"9.02\" height=\"1.02\" fill=\"#5b3e26\"/><rect x=\"11\" y=\"12\" width=\"4.02\" height=\"1.02\" fill=\"#f2d9b3\"/><rect x=\"4\" y=\"13\" width=\"2.02\" height=\"1.02\" fill=\"#f2d9b3\"/><rect x=\"13\" y=\"13\" width=\"2.02\" height=\"1.02\" fill=\"#f2d9b3\"/></g><g class=\"f-n\"><g class=\"h-eye\"><rect x=\"14\" y=\"8\" width=\"1.02\" height=\"1.02\" fill=\"#1a1a1a\"/></g><rect x=\"16\" y=\"10\" width=\"2.02\" height=\"1.02\" fill=\"#1a1a1a\"/></g><g class=\"f-h\"><rect x=\"14\" y=\"7\" width=\"1.02\" height=\"1.02\" fill=\"#1a1a1a\"/><rect x=\"13\" y=\"8\" width=\"1.02\" height=\"1.02\" fill=\"#1a1a1a\"/><rect x=\"15\" y=\"8\" width=\"1.02\" height=\"1.02\" fill=\"#1a1a1a\"/><rect x=\"13\" y=\"10\" width=\"1.02\" height=\"1.02\" fill=\"#f08a9a\"/><rect x=\"17\" y=\"10\" width=\"1.02\" height=\"1.02\" fill=\"#1a1a1a\"/><rect x=\"15\" y=\"11\" width=\"2.02\" height=\"1.02\" fill=\"#1a1a1a\"/></g><g class=\"f-w\"><rect x=\"13\" y=\"6\" width=\"2.02\" height=\"1.02\" fill=\"#1a1a1a\"/><rect x=\"14\" y=\"8\" width=\"1.02\" height=\"1.02\" fill=\"#1a1a1a\"/><rect x=\"14\" y=\"10\" width=\"2.02\" height=\"1.02\" fill=\"#1a1a1a\"/><rect x=\"16\" y=\"11\" width=\"1.02\" height=\"1.02\" fill=\"#1a1a1a\"/></g></g><g class=\"h-ball\"><rect x=\"7\" y=\"5\" width=\"1.02\" height=\"1.02\" fill=\"#5b3e26\"/><rect x=\"9\" y=\"5\" width=\"1.02\" height=\"1.02\" fill=\"#5b3e26\"/><rect x=\"11\" y=\"5\" width=\"1.02\" height=\"1.02\" fill=\"#5b3e26\"/><rect x=\"5\" y=\"6\" width=\"2.02\" height=\"1.02\" fill=\"#5b3e26\"/><rect x=\"7\" y=\"6\" width=\"1.02\" height=\"1.02\" fill=\"#8c6646\"/><rect x=\"8\" y=\"6\" width=\"5.02\" height=\"1.02\" fill=\"#5b3e26\"/><rect x=\"4\" y=\"7\" width=\"5.02\" height=\"1.02\" fill=\"#5b3e26\"/><rect x=\"9\" y=\"7\" width=\"1.02\" height=\"1.02\" fill=\"#8c6646\"/><rect x=\"10\" y=\"7\" width=\"2.02\" height=\"1.02\" fill=\"#5b3e26\"/><rect x=\"12\" y=\"7\" width=\"1.02\" height=\"1.02\" fill=\"#8c6646\"/><rect x=\"13\" y=\"7\" width=\"1.02\" height=\"1.02\" fill=\"#5b3e26\"/><rect x=\"3\" y=\"8\" width=\"2.02\" height=\"1.02\" fill=\"#5b3e26\"/><rect x=\"5\" y=\"8\" width=\"1.02\" height=\"1.02\" fill=\"#8c6646\"/><rect x=\"6\" y=\"8\" width=\"9.02\" height=\"1.02\" fill=\"#5b3e26\"/><rect x=\"3\" y=\"9\" width=\"5.02\" height=\"1.02\" fill=\"#5b3e26\"/><rect x=\"8\" y=\"9\" width=\"1.02\" height=\"1.02\" fill=\"#8c6646\"/><rect x=\"9\" y=\"9\" width=\"3.02\" height=\"1.02\" fill=\"#5b3e26\"/><rect x=\"12\" y=\"9\" width=\"2.02\" height=\"1.02\" fill=\"#f2d9b3\"/><rect x=\"14\" y=\"9\" width=\"1.02\" height=\"1.02\" fill=\"#5b3e26\"/><rect x=\"3\" y=\"10\" width=\"2.02\" height=\"1.02\" fill=\"#5b3e26\"/><rect x=\"5\" y=\"10\" width=\"1.02\" height=\"1.02\" fill=\"#8c6646\"/><rect x=\"6\" y=\"10\" width=\"5.02\" height=\"1.02\" fill=\"#5b3e26\"/><rect x=\"11\" y=\"10\" width=\"4.02\" height=\"1.02\" fill=\"#f2d9b3\"/><rect x=\"15\" y=\"10\" width=\"1.02\" height=\"1.02\" fill=\"#5b3e26\"/><rect x=\"3\" y=\"11\" width=\"6.02\" height=\"1.02\" fill=\"#5b3e26\"/><rect x=\"9\" y=\"11\" width=\"1.02\" height=\"1.02\" fill=\"#8c6646\"/><rect x=\"10\" y=\"11\" width=\"2.02\" height=\"1.02\" fill=\"#5b3e26\"/><rect x=\"12\" y=\"11\" width=\"2.02\" height=\"1.02\" fill=\"#f2d9b3\"/><rect x=\"14\" y=\"11\" width=\"1.02\" height=\"1.02\" fill=\"#1a1a1a\"/><rect x=\"15\" y=\"11\" width=\"1.02\" height=\"1.02\" fill=\"#5b3e26\"/><rect x=\"4\" y=\"12\" width=\"3.02\" height=\"1.02\" fill=\"#5b3e26\"/><rect x=\"7\" y=\"12\" width=\"1.02\" height=\"1.02\" fill=\"#8c6646\"/><rect x=\"8\" y=\"12\" width=\"7.02\" height=\"1.02\" fill=\"#5b3e26\"/><rect x=\"5\" y=\"13\" width=\"5.02\" height=\"1.02\" fill=\"#5b3e26\"/><rect x=\"10\" y=\"13\" width=\"1.02\" height=\"1.02\" fill=\"#8c6646\"/><rect x=\"11\" y=\"13\" width=\"3.02\" height=\"1.02\" fill=\"#5b3e26\"/><g class=\"f-s\"><rect x=\"12\" y=\"10\" width=\"2.02\" height=\"1.02\" fill=\"#1a1a1a\"/></g><g class=\"f-o\"><rect x=\"13\" y=\"10\" width=\"1.02\" height=\"1.02\" fill=\"#1a1a1a\"/></g></g><g class=\"h-hat\"><rect x=\"9\" y=\"0\" width=\"1.02\" height=\"1.02\" fill=\"#fff\"/><rect x=\"8\" y=\"1\" width=\"2.02\" height=\"1.02\" fill=\"#d8433b\"/><rect x=\"7\" y=\"2\" width=\"3.02\" height=\"1.02\" fill=\"#d8433b\"/><rect x=\"6\" y=\"3\" width=\"5.02\" height=\"1.02\" fill=\"#d8433b\"/><rect x=\"5\" y=\"4\" width=\"7.02\" height=\"1.02\" fill=\"#fff\"/></g><g class=\"h-prop\"></g><g class=\"h-heart\"><rect x=\"16\" y=\"2\" width=\"1.02\" height=\"1.02\" fill=\"#e0475b\"/><rect x=\"18\" y=\"2\" width=\"1.02\" height=\"1.02\" fill=\"#e0475b\"/><rect x=\"16\" y=\"3\" width=\"3.02\" height=\"1.02\" fill=\"#e0475b\"/><rect x=\"17\" y=\"4\" width=\"1.02\" height=\"1.02\" fill=\"#e0475b\"/></g><g class=\"h-drop\"><rect x=\"17\" y=\"4\" width=\"1.02\" height=\"1.02\" fill=\"#6fb6f2\"/><rect x=\"16\" y=\"5\" width=\"2.02\" height=\"1.02\" fill=\"#6fb6f2\"/><rect x=\"16\" y=\"6\" width=\"2.02\" height=\"1.02\" fill=\"#6fb6f2\"/></g><text class=\"h-z\" x=\"15\" y=\"6\" font-size=\"4.5\" font-family=\"ui-monospace,monospace\" font-weight=\"700\" fill=\"#7a8aa0\">z</text>";
+document.querySelectorAll('.hog').forEach(e=>{e.innerHTML='<svg class="bird happy xmas" viewBox="0 0 20 16" shape-rendering="crispEdges" aria-hidden="true">'+BIRD+'</svg>'});
+}
+</script>
+
+</body></html>
